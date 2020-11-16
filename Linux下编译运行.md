@@ -1,0 +1,39 @@
+以ubuntu为例, 编译步骤如下:
+
+1. 安装依赖环境
+```shell script
+apt-get install openjdk-11-jre git maven nodejs npm
+```
+如果安装等待时间长, 可以尝试切换软件源  
+
+2. 检出代码
+```shell script
+cd ~
+git clone https://gitee.com/18010473990/wvp-GB28181.git
+```
+
+3. 编译静态页面
+```shell script
+cd ~/wvp-GB28181/web_src
+npm install
+npm run build
+```
+编译如果报错, 一般都是网络问题, 导致的依赖包下载失败  
+编译完成后在src/main/resources下出现static目录  
+
+4. 打包项目, 生成可执行jar
+```shell script
+cd ~/wvp-GB28181
+mvn package
+```
+编译如果报错, 一般都是网络问题, 导致的依赖包下载失败  
+编译完成后在target目录下出现wvp-2.3.5.RELEASE.jar  
+
+5. 运行wvp
+```shell script
+cd ~/wvp-GB28181
+cp ~/wvp-GB28181/src/main/resources/application.yml ~/wvp-GB28181/target
+cd ~/wvp-GB28181/target
+java -jar wvp-2.3.5.RELEASE.jar --spring.config.location=~/wvp-GB28181/target/application.yml
+```
+如果运行报错, 参考[一般错误处理]()
