@@ -32,7 +32,7 @@ mvn package
 5. 运行wvp
 ```shell script
 cd ~/wvp-GB28181
-cp ~/wvp-GB28181/src/main/resources/application.yml ~/wvp-GB28181/target
+cp ~/wvp-GB28181/src/main/resources/application-dev.yml ~/wvp-GB28181/target/application.yml
 cd ~/wvp-GB28181/target
 java -jar wvp-2.3.5.RELEASE.jar --spring.config.location=~/wvp-GB28181/target/application.yml
 ```
