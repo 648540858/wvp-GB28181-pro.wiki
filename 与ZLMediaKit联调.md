@@ -15,7 +15,7 @@ port=9080
   参考基础配置即可.
 
 # ZLM部署在docker容器上
-由于ZLM部署在docker内,导致动态开启RTPserver监听会失效,所以在配置wvp时,需要media.rtp.enable设置为false
+由于ZLM部署在docker内,导致动态开启RTPserver监听会失效,所以在配置wvp时,需要media.rtp.enable设置为false, 如果使用了内外不一致的端口映射，那么建议自己根据返回的streamId拼接播放地址，否则前端页面可能无法播放。
 
 # ZLM和wvp部署在同一台公网服务器上
 ```
