@@ -36,8 +36,10 @@ cp ~/wvp-GB28181/src/main/resources/application-dev.yml ~/wvp-GB28181/target/app
 cd ~/wvp-GB28181/target
 java -jar wvp-2.3.5.RELEASE.jar --spring.config.location=~/wvp-GB28181/target/application.yml
 ```
-如果运行报错, 参考[一般错误处理](https://github.com/648540858/wvp-GB28181-pro/wiki/%E5%B8%B8%E8%A7%81%E9%94%99%E8%AF%AF)
-6. 访问管理页面
+如果运行报错, 参考[一般错误处理](https://github.com/648540858/wvp-GB28181-pro/wiki/%E5%B8%B8%E8%A7%81%E9%94%99%E8%AF%AF)  
+
+
+6. 访问管理页面  
 ```
 http://{sip.ip}:{server.port}
 ```
