@@ -37,3 +37,8 @@ cd ~/wvp-GB28181/target
 java -jar wvp-2.3.5.RELEASE.jar --spring.config.location=~/wvp-GB28181/target/application.yml
 ```
 如果运行报错, 参考[一般错误处理](https://github.com/648540858/wvp-GB28181-pro/wiki/%E5%B8%B8%E8%A7%81%E9%94%99%E8%AF%AF)
+6. 访问管理页面
+```
+http://{sip.ip}:{server.port}
+```
+比如我的部署的服务ip为192.168.1.44， server.port为18080， 那么访问地址为http://192.168.1.44:108080, 会自动跳转到登陆页
