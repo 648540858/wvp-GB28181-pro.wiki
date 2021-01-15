@@ -15,7 +15,7 @@ git clone https://gitee.com/18010473990/wvp-GB28181.git
 3. 编译静态页面
 ```shell script
 cd ~/wvp-GB28181/web_src
-npm install
+npm --registry=https://registry.npm.taobao.org install
 npm run build
 ```
 编译如果报错, 一般都是网络问题, 导致的依赖包下载失败  
