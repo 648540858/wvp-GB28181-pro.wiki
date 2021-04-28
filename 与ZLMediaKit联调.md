@@ -14,9 +14,109 @@ port=9080
 # ZLM部署在物理机上
   参考基础配置即可.
 
-# ZLM部署在docker容器上
-由于ZLM部署在docker内,导致动态开启RTPserver监听会失效,所以在配置wvp时,需要media.rtp.enable设置为false, 如果使用了内外不一致的端口映射，那么建议自己根据返回的streamId拼接播放地址，否则前端页面可能无法播放。
-
+# ZLM部署在docker容器上   
+注意: 由于docker内的配置文件默认无法保存，所以要注意启动zlm容器，在启动wvp
+  ## 使用单个端口接收视频流
+  ### zlm 启动命令：
+  ```
+  docker run -it -p 6080:80 -p 10010:10000 -p 10010:10000/udp  panjjo/zlmediakit
+  ```
+  ### wvp 配置
+  ```
+    media:
+        ip: 192.168.1.20
+        wanIp:
+        hookIp:
+        httpPort: 6080
+        httpSSlPort:
+        rtmpPort:
+        rtmpSSlPort:
+        rtpProxyPort: 10010
+        rtspPort:
+        rtspSSLPort:
+        autoConfig: true
+        secret: 035c73f7-bb6b-4889-a715-d9eb2d1925cc
+        streamNoneReaderDelayMS:  18000
+        rtp:
+            enable: false
+            portRange: 30000,30500
+  ```
+## 使用多个端口接收视频流
+### zlm 启动命令：
+```
+docker run -it -p 6080:80 -p 30000-30500:30000-30500/udp -p 30000-30500:30000-30500/tcp  panjjo/zlmediakit
+```
+### wvp 配置
+  ```
+    media:
+        ip: 192.168.1.20
+        wanIp:
+        hookIp:
+        httpPort: 6080
+        httpSSlPort:
+        rtmpPort:
+        rtmpSSlPort:
+        rtpProxyPort: 
+        rtspPort:
+        rtspSSLPort:
+        autoConfig: true
+        secret: 035c73f7-bb6b-4889-a715-d9eb2d1925cc
+        streamNoneReaderDelayMS:  18000
+        rtp:
+            enable: true
+            portRange: 30000,30500
+  ```
+## 开启rtmp端口
+### zlm 启动命令：
+```
+docker run -it -p 6080:80 -p 10935:1935 -p 30000-30500:30000-30500/udp -p 30000-30500:30000-30500/tcp  panjjo/zlmediakit
+```
+### wvp 配置
+  ```
+    media:
+        ip: 192.168.1.20
+        wanIp:
+        hookIp:
+        httpPort: 6080
+        httpSSlPort:
+        rtmpPort: 10935
+        rtmpSSlPort:
+        rtpProxyPort: 
+        rtspPort:
+        rtspSSLPort:
+        autoConfig: true
+        secret: 035c73f7-bb6b-4889-a715-d9eb2d1925cc
+        streamNoneReaderDelayMS:  18000
+        rtp:
+            enable: true
+            portRange: 30000,30500
+  ```
+添加其他端口类似
+## 完整配置如下：
+### zlm 启动命令：
+```
+docker run -it -p 6080:80 -p 10443:443 -p 10935:1935 -p 19351:19350 -p 10554:554 -p 10554:554/udp -p 10332:332 -p 10332:332/udp -p 10010:10000 -p 10010:10000/udp  -p 30000-30500:30000-30500/udp -p 30000-30500:30000-30500/tcp  panjjo/zlmediakit
+```
+### wvp 配置
+  ```
+    media:
+        ip: 192.168.1.20
+        wanIp:
+        hookIp:
+        httpPort: 6080
+        httpSSlPort: 10443
+        rtmpPort: 10935
+        rtmpSSlPort: 19351
+        rtpProxyPort: 10010
+        rtspPort: 10554
+        rtspSSLPort: 10332
+        autoConfig: true
+        secret: 035c73f7-bb6b-4889-a715-d9eb2d1925cc
+        streamNoneReaderDelayMS:  18000
+        rtp:
+            enable: true
+            portRange: 30000,30500
+  ```
 # ZLM和wvp部署在同一台公网服务器上
 ```
 [wvp]:   
@@ -39,8 +139,21 @@ media.wanIp 设置为ZLM所在服务器的公网IP,
 media.hookIp 设置为wvp所在服务器的公网IP.
 
 [ZLM]:  
-参考基础配置即可  
-```
+参考基础配置即可   
 
+```   
+### 公网需开放端口
+| 服务 | 端口 | 类型 | 必选 |
+|  ----  | ----  | ----  | ----  |
+| wvp | server.port | tcp | 是 |
+| wvp | sip.port | udp and tcp | 是 |
+| zlm | http.port | tcp | 是 |
+| zlm | http.sslport | tcp | 否 |
+| zlm | rtmp.port | tcp | 否 |
+| zlm | rtmp.sslport | tcp | 否 |
+| zlm | rtsp.port | udp and tcp | 否 |
+| zlm | rtsp.sslport | udp and tcp | 否 |
+| zlm | rtp_proxy.port | udp and tcp | 单端口开放 |
+| zlm | rtp.portRange(在wvp中配置) | udp and tcp | 多端口开放 |
 
 ## PS: wvp之所以不需要zlm配置这么多, 是因为wvp会在连接上zlm后,自动配置zlm. 尽量简化大家的配置.  
