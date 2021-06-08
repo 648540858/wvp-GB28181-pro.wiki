@@ -123,7 +123,7 @@ docker run -it -p 6080:80 -p 10443:443 -p 10935:1935 -p 19351:19350 -p 10554:554
 [wvp]:   
 sip.ip设置wvp所在服务器的网卡IP(win: cmd下使用ipconfig查看, Linux: shell下使用ifcongi或ip addr查看),  
 media.ip 设置为127.0.0.1,   
-media.wanIp 设置为ZLM所在服务器的公网IP,   
+media.streamIp 设置为ZLM所在服务器的公网IP,   
 media.hookIp 设置为127.0.0.1.
 
 [ZLM]:  
