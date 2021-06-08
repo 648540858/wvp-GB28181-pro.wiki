@@ -25,7 +25,7 @@ port=9080
   ```
     media:
         ip: 192.168.1.20
-        wanIp:
+        streamIp:
         hookIp:
         httpPort: 6080
         httpSSlPort:
@@ -51,7 +51,7 @@ docker run -it -p 6080:80 -p 30000-30500:30000-30500/udp -p 30000-30500:30000-30
   ```
     media:
         ip: 192.168.1.20
-        wanIp:
+        streamIp:
         hookIp:
         httpPort: 6080
         httpSSlPort:
@@ -76,7 +76,7 @@ docker run -it -p 6080:80 -p 10935:1935 -p 30000-30500:30000-30500/udp -p 30000-
   ```
     media:
         ip: 192.168.1.20
-        wanIp:
+        streamIp:
         hookIp:
         httpPort: 6080
         httpSSlPort:
@@ -102,7 +102,7 @@ docker run -it -p 6080:80 -p 10443:443 -p 10935:1935 -p 19351:19350 -p 10554:554
   ```
     media:
         ip: 192.168.1.20
-        wanIp:
+        streamIp:
         hookIp:
         httpPort: 6080
         httpSSlPort: 10443
@@ -136,7 +136,7 @@ media.hookIp 设置为127.0.0.1.
 [wvp]:   
 sip.ip设置wvp所在服务器的网卡IP(win: cmd下使用ipconfig查看, Linux: shell下使用ifcongi或ip addr查看),  
 media.ip 设置为ZLM所在服务器的公网IP,   
-media.wanIp 设置为ZLM所在服务器的公网IP,   
+media.streamIp 设置为ZLM所在服务器的公网IP,   
 media.hookIp 设置为wvp所在服务器的公网IP.
 
 [ZLM]:  
