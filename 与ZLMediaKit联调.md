@@ -25,21 +25,21 @@ port=9080
   ```
     media:
         ip: 192.168.1.20
-        streamIp:
-        hookIp:
-        httpPort: 6080
-        httpSSlPort:
-        rtmpPort:
-        rtmpSSlPort:
-        rtpProxyPort: 10010
-        rtspPort:
-        rtspSSLPort:
-        autoConfig: true
+        stream-ip:
+        hook-ip:
+        http-port: 6080
+        http-ssl-port:
+        rtmp-port:
+        rtmp-ssl-port:
+        rtp-proxy-port: 10010
+        rtsp-port:
+        rtsp-ssl-port:
+        auto-config: true
         secret: 035c73f7-bb6b-4889-a715-d9eb2d1925cc
-        streamNoneReaderDelayMS:  18000
+        stream-none-reader-delay-ms:  18000
         rtp:
             enable: false
-            portRange: 30000,30500
+            port-range: 30000,30500
   ```
 ## 使用多个端口接收视频流
 注意： 30000-30500端口端保持内外一致
@@ -51,21 +51,21 @@ docker run -it -p 6080:80 -p 30000-30500:30000-30500/udp -p 30000-30500:30000-30
   ```
     media:
         ip: 192.168.1.20
-        streamIp:
-        hookIp:
-        httpPort: 6080
-        httpSSlPort:
-        rtmpPort:
-        rtmpSSlPort:
-        rtpProxyPort: 
-        rtspPort:
-        rtspSSLPort:
-        autoConfig: true
+        stream-ip:
+        hook-ip:
+        http-port: 6080
+        http-ssl-port:
+        rtmp-port:
+        rtmp-ssl-port:
+        rtp-proxy-port: 
+        rtsp-port:
+        rtsp-ssl-port:
+        auto-config: true
         secret: 035c73f7-bb6b-4889-a715-d9eb2d1925cc
-        streamNoneReaderDelayMS:  18000
+        stream-none-reader-delay-ms:  18000
         rtp:
             enable: true
-            portRange: 30000,30500
+            port-range: 30000,30500
   ```
 ## 开启rtmp端口
 ### zlm 启动命令：
@@ -76,21 +76,21 @@ docker run -it -p 6080:80 -p 10935:1935 -p 30000-30500:30000-30500/udp -p 30000-
   ```
     media:
         ip: 192.168.1.20
-        streamIp:
-        hookIp:
-        httpPort: 6080
-        httpSSlPort:
-        rtmpPort: 10935
-        rtmpSSlPort:
-        rtpProxyPort: 
-        rtspPort:
-        rtspSSLPort:
-        autoConfig: true
+        stream-ip:
+        hook-ip:
+        http-port: 6080
+        http-ssl-port:
+        rtmp-port: 10935
+        rtmp-ssl-port:
+        rtp-proxy-port: 
+        rtsp-port:
+        rtsp-ssl-port:
+        auto-config: true
         secret: 035c73f7-bb6b-4889-a715-d9eb2d1925cc
-        streamNoneReaderDelayMS:  18000
+        stream-none-reader-delay-ms:  18000
         rtp:
             enable: true
-            portRange: 30000,30500
+            port-range: 30000,30500
   ```
 添加其他端口类似
 ## 完整配置如下：
@@ -102,29 +102,29 @@ docker run -it -p 6080:80 -p 10443:443 -p 10935:1935 -p 19351:19350 -p 10554:554
   ```
     media:
         ip: 192.168.1.20
-        streamIp:
-        hookIp:
-        httpPort: 6080
-        httpSSlPort: 10443
-        rtmpPort: 10935
-        rtmpSSlPort: 19351
-        rtpProxyPort: 10010
-        rtspPort: 10554
-        rtspSSLPort: 10332
-        autoConfig: true
+        stream-ip:
+        hook-ip:
+        http-port: 6080
+        http-ssl-port: 10443
+        rtmp-port: 10935
+        rtmp-ssl-port: 19351
+        rtp-proxy-port: 10010
+        rtsp-port: 10554
+        rtsp-ssl-port: 10332
+        auto-config: true
         secret: 035c73f7-bb6b-4889-a715-d9eb2d1925cc
-        streamNoneReaderDelayMS:  18000
+        stream-none-reader-delay-ms:  18000
         rtp:
             enable: true
-            portRange: 30000,30500
+            port-range: 30000,30500
   ```
 # ZLM和wvp部署在同一台公网服务器上
 ```
 [wvp]:   
 sip.ip设置wvp所在服务器的网卡IP(win: cmd下使用ipconfig查看, Linux: shell下使用ifcongi或ip addr查看),  
 media.ip 设置为127.0.0.1,   
-media.streamIp 设置为ZLM所在服务器的公网IP,   
-media.hookIp 设置为127.0.0.1.
+media.stream-ip 设置为ZLM所在服务器的公网IP,   
+media.hook-ip 设置为127.0.0.1.
 
 [ZLM]:  
 参考基础配置即可  
@@ -136,8 +136,8 @@ media.hookIp 设置为127.0.0.1.
 [wvp]:   
 sip.ip设置wvp所在服务器的网卡IP(win: cmd下使用ipconfig查看, Linux: shell下使用ifcongi或ip addr查看),  
 media.ip 设置为ZLM所在服务器的公网IP,   
-media.streamIp 设置为ZLM所在服务器的公网IP,   
-media.hookIp 设置为wvp所在服务器的公网IP.
+media.stream-ip 设置为ZLM所在服务器的公网IP,   
+media.hook-ip 设置为wvp所在服务器的公网IP.
 
 [ZLM]:  
 参考基础配置即可   
@@ -155,6 +155,6 @@ media.hookIp 设置为wvp所在服务器的公网IP.
 | zlm | rtsp.port | udp and tcp | 否 |
 | zlm | rtsp.sslport | udp and tcp | 否 |
 | zlm | rtp_proxy.port | udp and tcp | 单端口开放 |
-| zlm | rtp.portRange(在wvp中配置) | udp and tcp | 多端口开放 |
+| zlm | rtp.port-range(在wvp中配置) | udp and tcp | 多端口开放 |
 
-## PS: wvp之所以不需要zlm配置这么多, 是因为wvp会在连接上zlm后,自动配置zlm. 尽量简化大家的配置.  
+## PS: wvp之所以不需要zlm配置这么多, 是因为wvp会在连接上zlm后,自动配置zlm. 尽量简化大家的配置.  wiki更新可能不是很及时。大家可以参考all-application.yml， 里面有所有的配置项以及注释。
