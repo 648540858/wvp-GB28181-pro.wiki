@@ -1,5 +1,5 @@
 ## 快速开始
-可以直接下载了Releases包快速测试
+可以使用docker镜像测试
 ## 使用教程
 [编译运行](https://github.com/648540858/wvp-GB28181-pro/wiki/%E7%BC%96%E8%AF%91%E8%BF%90%E8%A1%8C)   
 [配置说明](https://github.com/648540858/wvp-GB28181-pro/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)   
